@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="GoRental logo">
+  <rect width="200" height="200" rx="40" fill="#064E3B"/>
+  <path d="M55 94l45-38 45 38v58H55z" fill="#F9FAF5"/>
+  <path d="M78 152v-35h44v35" fill="#F5B700"/>
+  <circle cx="100" cy="94" r="12" fill="#064E3B"/>
+  <path d="M100 82c-12 0-22 10-22 22 0 16 22 34 22 34s22-18 22-34c0-12-10-22-22-22zm0 30a8 8 0 1 1 0-16 8 8 0 0 1 0 16z" fill="#064E3B"/>
+</svg>

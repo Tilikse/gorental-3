@@ -11,9 +11,9 @@ Frontend-only rental marketplace demo built with React, Vite, JavaScript, CSS, R
 
 ## Local admin demo setup
 
-Create a `.env.local` file in the project root and set `VITE_DEMO_ADMIN_EMAIL` and `VITE_DEMO_ADMIN_PASSWORD` to the local admin demo credentials. Restart Vite after changing the file.
+Create a `.env.local` file in the project root and set `VITE_ADMIN_EMAIL`, `VITE_ADMIN_PASSWORD`, `VITE_OWNER_EMAIL`, and `VITE_OWNER_PASSWORD` for local admin and owner demo logins. Restart Vite after changing the file. Customer accounts are created on the registration page with the customer's own email and password.
 
-Frontend environment values are included in browser code and are not secure authentication. Do not use real or production credentials here. Owner and customer accounts should be created through the registration page.
+Frontend environment values are included in browser code and are not secure authentication. Do not use real or production credentials here. This setup is only suitable for a local demo; production authentication must validate credentials on a secure backend.
 
 ## Install and run
 

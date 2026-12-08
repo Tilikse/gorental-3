@@ -26,16 +26,25 @@ export function AuthProvider({ children }) {
     const users = storage.get('gorental_users', initialData.users)
       .filter((item) => !removedDemoIds.includes(item.id));
     const normalizedEmail = email.trim().toLowerCase();
-    const adminEmail = import.meta.env.VITE_DEMO_ADMIN_EMAIL?.trim().toLowerCase();
-    const adminPassword = import.meta.env.VITE_DEMO_ADMIN_PASSWORD;
+    const adminEmail = import.meta.env.VITE_ADMIN_EMAIL?.trim().toLowerCase();
+    const adminPassword = import.meta.env.VITE_ADMIN_PASSWORD;
+    const ownerEmail = import.meta.env.VITE_OWNER_EMAIL?.trim().toLowerCase();
+    const ownerPassword = import.meta.env.VITE_OWNER_PASSWORD;
     const isAdminLogin = Boolean(
       adminEmail && adminPassword &&
       normalizedEmail === adminEmail &&
       password === adminPassword,
     );
+    const isOwnerLogin = Boolean(
+      ownerEmail && ownerPassword &&
+      normalizedEmail === ownerEmail &&
+      password === ownerPassword,
+    );
     const user = isAdminLogin
       ? { id: 'u-admin-local', name: 'GoRental Admin', email: adminEmail, role: 'admin', active: true }
-      : users.find((item) =>
+      : isOwnerLogin
+        ? { id: 'u-owner-local', name: 'GoRental Owner', email: ownerEmail, role: 'owner', active: true }
+        : users.find((item) =>
         item.role !== 'admin' &&
         item.email.trim().toLowerCase() === normalizedEmail &&
         item.password === password,
